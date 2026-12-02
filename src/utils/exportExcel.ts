@@ -59,11 +59,18 @@ export function exportToXlsx(
   const summaryData = [
     { Показатель: 'Всего доходов', Значение: formatCurrency(incomeTotal, currency) },
     { Показатель: 'Всего расходов', Значение: formatCurrency(expenseTotal, currency) },
-    { Показатель: 'Баланс', Значение: formatCurrency(incomeTotal - expenseTotal, currency) },
+    { Показатель: 'Баланс', Значение: incomeTotal - expenseTotal },
     { Показатель: 'Количество операций', Значение: transactions.length },
   ]
 
   const ws2 = XLSX.utils.json_to_sheet(summaryData)
+  const balanceFormats = {
+    RUB: '#,##0.00" ₽";-#,##0.00" ₽"',
+    USD: '"$"#,##0.00;-"$"#,##0.00',
+    EUR: '"€"#,##0.00;-"€"#,##0.00',
+  }
+  // Format the balance without converting it to text, so Excel formulas can use it.
+  ws2.B4.z = balanceFormats[currency]
   ws2['!cols'] = [{ wch: 20 }, { wch: 20 }]
   XLSX.utils.book_append_sheet(wb, ws2, 'Сводка')
 
