@@ -11,12 +11,13 @@ export function formatCurrency(amount: number, currency: 'RUB' | 'USD' | 'EUR' =
   })
 
   const symbol = currencySymbols[currency]
+  const sign = amount < 0 ? '−' : ''
 
   if (currency === 'USD' || currency === 'EUR') {
-    return `${symbol}${formatted}`
+    return `${sign}${symbol}${formatted}`
   }
 
-  return `${formatted} ${symbol}`
+  return `${sign}${formatted} ${symbol}`
 }
 
 export function formatDate(date: string | Date): string {
