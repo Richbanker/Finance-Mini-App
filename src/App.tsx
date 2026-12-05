@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { Header } from './components/Header'
 import { SummaryCards } from './components/SummaryCards'
 import { Filters } from './components/Filters'
@@ -39,18 +40,20 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen h-screen-dvh">
-      <Header onAddTransaction={() => setIsAddSheetOpen(true)} onExport={handleExport} />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen h-screen-dvh">
+        <Header onAddTransaction={() => setIsAddSheetOpen(true)} onExport={handleExport} />
 
-      <main className="pb-6 sm:pb-8 safe-bottom mobile-py-4">
-        <SummaryCards />
-        <Filters />
-        <Charts />
-        <TransactionList />
-      </main>
+        <main className="pb-6 sm:pb-8 safe-bottom mobile-py-4">
+          <SummaryCards />
+          <Filters />
+          <Charts />
+          <TransactionList />
+        </main>
 
-      <AddTransactionSheet open={isAddSheetOpen} onClose={() => setIsAddSheetOpen(false)} />
-    </div>
+        <AddTransactionSheet open={isAddSheetOpen} onClose={() => setIsAddSheetOpen(false)} />
+      </div>
+    </MotionConfig>
   )
 }
 
