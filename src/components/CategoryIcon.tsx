@@ -63,7 +63,9 @@ export const CategoryIcon: React.FC<CategoryIconProps> = ({
   className = '',
   color,
 }) => {
-  const IconComponent = iconMap[icon] || Package
+  const IconComponent = Object.prototype.hasOwnProperty.call(iconMap, icon)
+    ? iconMap[icon]
+    : Package
 
   return <IconComponent size={size} className={className} style={{ color }} />
 }
