@@ -52,6 +52,16 @@
           transform: scale(1);
         }
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        #initial-splash {
+          transition: none;
+        }
+
+        #initial-splash::before {
+          animation: none;
+        }
+      }
       
       /* Адаптация под разные соотношения сторон */
       @media (max-aspect-ratio: 9/16) {
