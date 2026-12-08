@@ -50,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({ onAddTransaction, onExport }) =>
           >
             <Wallet size={20} className="text-white sm:w-6 sm:h-6" />
           </motion.div>
-          <div className="hidden sm:block">
+          <div className="sr-only sm:not-sr-only sm:block">
             <motion.h1
               className="text-xl sm:text-2xl font-bold text-[var(--tg-theme-text-color)] mobile-text-sm"
               initial={{ opacity: 0 }}
@@ -108,6 +108,7 @@ export const Header: React.FC<HeaderProps> = ({ onAddTransaction, onExport }) =>
           {/* Add Transaction Button */}
           <motion.button
             onClick={handleAdd}
+            aria-label="Добавить операцию"
             className="flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 
                      text-white font-semibold shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 
                      transition-all duration-300 min-h-[44px] mobile-gap-2"
