@@ -17,8 +17,14 @@ const transactionNoun = (count: number): string => {
 }
 
 export const TransactionList: React.FC = () => {
-  const { filteredTransactions, removeTransaction, categories, settings, activeFilters, transactions: allTransactions } =
-    useFinanceStore()
+  const {
+    filteredTransactions,
+    removeTransaction,
+    categories,
+    settings,
+    activeFilters,
+    transactions: allTransactions,
+  } = useFinanceStore()
   const transactions = filteredTransactions()
   const { currency } = settings
 
