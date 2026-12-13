@@ -277,7 +277,7 @@ export const Charts: React.FC = () => {
 
             {/* Legend */}
             <div className="grid grid-cols-2 gap-3 mt-6">
-              {pieData.slice(0, 6).map((item, index) => (
+              {pieData.map((item, index) => (
                 <motion.div
                   key={item.categoryId}
                   className="flex items-center gap-3 p-3 rounded-xl glass-dark hover:bg-white/10 transition-all duration-300"
@@ -314,7 +314,7 @@ export const Charts: React.FC = () => {
               </div>
               <div>
                 <h3 className="text-xl font-semibold text-tg-text">Динамика баланса</h3>
-                <p className="text-sm text-tg-hint/70">Последние 30 дней</p>
+                <p className="text-sm text-tg-hint/70">Последние 30 дней с операциями</p>
               </div>
             </div>
 
