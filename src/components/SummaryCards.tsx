@@ -35,7 +35,7 @@ export const SummaryCards: React.FC = () => {
       >
         {/* Income Card */}
         <motion.div variants={cardVariants}>
-          <SummaryCard className="group relative overflow-hidden">
+          <SummaryCard className="finance-summary group relative overflow-hidden">
             {/* Background gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-br from-success-400/10 to-success-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
@@ -76,7 +76,7 @@ export const SummaryCards: React.FC = () => {
 
         {/* Expense Card */}
         <motion.div variants={cardVariants}>
-          <SummaryCard className="group relative overflow-hidden">
+          <SummaryCard className="finance-summary group relative overflow-hidden">
             {/* Background gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-br from-danger-400/10 to-danger-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
@@ -117,7 +117,7 @@ export const SummaryCards: React.FC = () => {
 
         {/* Balance Card */}
         <motion.div variants={cardVariants}>
-          <SummaryCard className="group relative overflow-hidden">
+          <SummaryCard className="finance-summary group relative overflow-hidden">
             {/* Background gradient overlay */}
             <div
               className={`absolute inset-0 transition-opacity duration-500 opacity-0 group-hover:opacity-100 ${

@@ -41,7 +41,7 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen h-screen-dvh">
+      <div className="finance-editorial min-h-screen h-screen-dvh">
         <Header onAddTransaction={() => setIsAddSheetOpen(true)} onExport={handleExport} />
 
         <main className="pb-6 sm:pb-8 safe-bottom mobile-py-4">
