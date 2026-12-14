@@ -17,8 +17,14 @@ const transactionNoun = (count: number): string => {
 }
 
 export const TransactionList: React.FC = () => {
-  const { filteredTransactions, removeTransaction, categories, settings, activeFilters } =
-    useFinanceStore()
+  const {
+    filteredTransactions,
+    removeTransaction,
+    categories,
+    settings,
+    activeFilters,
+    transactions: allTransactions,
+  } = useFinanceStore()
   const transactions = filteredTransactions()
   const { currency } = settings
 
@@ -64,9 +70,13 @@ export const TransactionList: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <h3 className="text-xl font-semibold mb-3 text-tg-text">Нет операций</h3>
+            <h3 className="text-xl font-semibold mb-3 text-tg-text">
+              {allTransactions.length > 0 ? 'Нет операций по фильтрам' : 'Нет операций'}
+            </h3>
             <p className="text-tg-hint text-sm max-w-sm mx-auto leading-relaxed">
-              Добавьте первую операцию, чтобы начать отслеживать свои финансы
+              {allTransactions.length > 0
+                ? 'Измените фильтры, чтобы увидеть существующие операции'
+                : 'Добавьте первую операцию, чтобы начать отслеживать свои финансы'}
             </p>
           </motion.div>
         </div>
