@@ -1,5 +1,5 @@
 import React from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Wallet, Download, Plus, Trash2 } from 'lucide-react'
 import telegramAPI from '../telegram/telegram'
 import { clearAllAppData } from '../utils/clearData'
@@ -10,6 +10,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ onAddTransaction, onExport }) => {
+  const reduceMotion = useReducedMotion()
   const handleAdd = () => {
     telegramAPI.impact('light')
     onAddTransaction()
@@ -119,8 +120,8 @@ export const Header: React.FC<HeaderProps> = ({ onAddTransaction, onExport }) =>
             transition={{ delay: 0.4, type: 'spring', stiffness: 200 }}
           >
             <motion.div
-              animate={{ rotate: [0, 90, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+              animate={reduceMotion ? { rotate: 0 } : { rotate: [0, 90, 0] }}
+              transition={{ duration: reduceMotion ? 0 : 2, ease: 'easeInOut' }}
             >
               <Plus size={18} className="sm:w-5 sm:h-5" />
             </motion.div>
