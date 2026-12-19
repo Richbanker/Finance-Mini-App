@@ -22,7 +22,7 @@ import { useResizeRerender } from '../hooks/useResizeRerender'
 export const Charts: React.FC = () => {
   const { transactions: allTransactions, categories, settings } = useFinanceStore()
   const { currency } = settings
-  const { containerRef, tick } = useResizeRerender()
+  const { containerRef } = useResizeRerender()
 
   // Prepare data for PieChart (expenses by category) - use ALL transactions, not filtered
   const expensesByCategory = allTransactions
@@ -219,7 +219,6 @@ export const Charts: React.FC = () => {
       initial="hidden"
       animate="visible"
       ref={containerRef}
-      key={tick} // Force rerender when container resizes
     >
       {/* Pie Chart */}
       {pieData.length > 0 && (
