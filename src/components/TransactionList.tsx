@@ -53,9 +53,10 @@ export const TransactionList: React.FC = () => {
         <div className="text-center">
           <motion.div
             className="w-32 h-32 mx-auto mb-8 rounded-4xl glass flex items-center justify-center"
-            animate={
-              reduceMotion ? { scale: 1, rotate: 0 } : { scale: [1, 1.05, 1], rotate: [0, 2, -2, 0] }
-            }
+            animate={{
+              scale: reduceMotion ? 1 : [1, 1.05, 1],
+              rotate: reduceMotion ? 0 : [0, 2, -2, 0],
+            }}
             transition={{
               duration: reduceMotion ? 0 : 4,
               ease: 'easeInOut',
