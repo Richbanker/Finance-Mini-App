@@ -1,5 +1,5 @@
 import React from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Clock, Trash2, BarChart3 } from 'lucide-react'
 import { useFinanceStore } from '../store/useFinanceStore'
 import { formatCurrency, formatDate, formatTime } from '../utils/format'
@@ -17,6 +17,7 @@ const transactionNoun = (count: number): string => {
 }
 
 export const TransactionList: React.FC = () => {
+  const reduceMotion = useReducedMotion()
   const {
     filteredTransactions,
     removeTransaction,
@@ -53,12 +54,11 @@ export const TransactionList: React.FC = () => {
           <motion.div
             className="w-32 h-32 mx-auto mb-8 rounded-4xl glass flex items-center justify-center"
             animate={{
-              scale: [1, 1.05, 1],
-              rotate: [0, 2, -2, 0],
+              scale: reduceMotion ? 1 : [1, 1.05, 1],
+              rotate: reduceMotion ? 0 : [0, 2, -2, 0],
             }}
             transition={{
-              duration: 4,
-              repeat: Infinity,
+              duration: reduceMotion ? 0 : 4,
               ease: 'easeInOut',
             }}
           >
@@ -169,8 +169,8 @@ export const TransactionList: React.FC = () => {
             <div className="flex items-center gap-3 mb-6">
               <motion.div
                 className="w-3 h-3 rounded-full bg-gradient-to-r from-primary-400 to-primary-600 shadow-glow"
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
+                animate={{ scale: reduceMotion ? 1 : [1, 1.2, 1] }}
+                transition={{ duration: reduceMotion ? 0 : 2 }}
               />
               <div className="text-sm text-tg-hint font-semibold uppercase tracking-wider">
                 {formatDate(date)}
