@@ -193,6 +193,7 @@ export const AddTransactionSheet: React.FC<AddTransactionSheetProps> = ({ open, 
         <div
           role="dialog"
           aria-modal="true"
+          aria-labelledby="transaction-sheet-title"
           className="
             w-full rounded-t-3xl
             bg-[var(--tg-theme-bg-color,#101010)]
@@ -222,12 +223,16 @@ export const AddTransactionSheet: React.FC<AddTransactionSheetProps> = ({ open, 
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg">
                   <CreditCard size={24} className="text-white" />
                 </div>
-                <h2 className="text-2xl font-bold text-[var(--tg-theme-text-color)]">
+                <h2
+                  id="transaction-sheet-title"
+                  className="text-2xl font-bold text-[var(--tg-theme-text-color)]"
+                >
                   Новая операция
                 </h2>
               </div>
               <motion.button
                 onClick={handleClose}
+                aria-label="Закрыть окно новой операции"
                 className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -244,6 +249,7 @@ export const AddTransactionSheet: React.FC<AddTransactionSheetProps> = ({ open, 
               <div className="grid grid-cols-2 gap-4">
                 <motion.button
                   onClick={() => handleTypeChange('expense')}
+                  aria-pressed={type === 'expense'}
                   className={`p-4 rounded-2xl min-h-[48px] flex items-center justify-center space-x-3 transition-all duration-300 ${
                     type === 'expense'
                       ? 'bg-gradient-to-br from-red-500 to-red-600 text-white shadow-lg'
@@ -257,6 +263,7 @@ export const AddTransactionSheet: React.FC<AddTransactionSheetProps> = ({ open, 
                 </motion.button>
                 <motion.button
                   onClick={() => handleTypeChange('income')}
+                  aria-pressed={type === 'income'}
                   className={`p-4 rounded-2xl min-h-[48px] flex items-center justify-center space-x-3 transition-all duration-300 ${
                     type === 'income'
                       ? 'bg-gradient-to-br from-green-500 to-green-600 text-white shadow-lg'
@@ -273,13 +280,20 @@ export const AddTransactionSheet: React.FC<AddTransactionSheetProps> = ({ open, 
 
             {/* Amount input */}
             <motion.div className="mb-8" variants={itemVariants}>
-              <label className="block text-sm text-[var(--tg-theme-hint-color)] font-medium mb-4 uppercase tracking-wide">
+              <label
+                htmlFor="transaction-amount"
+                className="block text-sm text-[var(--tg-theme-hint-color)] font-medium mb-4 uppercase tracking-wide"
+              >
                 Сумма <span className="text-red-400">*</span>
               </label>
               <div className="relative">
                 <input
                   type="text"
                   inputMode="decimal"
+                  id="transaction-amount"
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.amount)}
+                  aria-describedby={errors.amount ? 'transaction-amount-error' : undefined}
                   value={amount}
                   onChange={(e) => {
                     setAmount(e.target.value)
@@ -301,6 +315,8 @@ export const AddTransactionSheet: React.FC<AddTransactionSheetProps> = ({ open, 
               <AnimatePresence>
                 {errors.amount && (
                   <motion.div
+                    id="transaction-amount-error"
+                    role="alert"
                     className="flex items-center gap-2 mt-3 text-red-400 text-sm"
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -322,6 +338,7 @@ export const AddTransactionSheet: React.FC<AddTransactionSheetProps> = ({ open, 
                 {filteredCategories.map((category) => (
                   <motion.button
                     key={category.id}
+                    aria-pressed={categoryId === category.id}
                     onClick={() => {
                       telegramAPI.selectionChanged()
                       setCategoryId(category.id)
@@ -351,12 +368,16 @@ export const AddTransactionSheet: React.FC<AddTransactionSheetProps> = ({ open, 
 
             {/* Date input */}
             <motion.div className="mb-8" variants={itemVariants}>
-              <label className="block text-sm text-[var(--tg-theme-hint-color)] font-medium mb-4 uppercase tracking-wide">
+              <label
+                htmlFor="transaction-date"
+                className="block text-sm text-[var(--tg-theme-hint-color)] font-medium mb-4 uppercase tracking-wide"
+              >
                 Дата
               </label>
               <div className="relative">
                 <input
                   type="date"
+                  id="transaction-date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                   className="w-full p-4 bg-white/10 rounded-2xl border-2 border-transparent focus:border-blue-400 
@@ -371,11 +392,15 @@ export const AddTransactionSheet: React.FC<AddTransactionSheetProps> = ({ open, 
 
             {/* Note input */}
             <motion.div className="mb-10" variants={itemVariants}>
-              <label className="block text-sm text-[var(--tg-theme-hint-color)] font-medium mb-4 uppercase tracking-wide">
+              <label
+                htmlFor="transaction-note"
+                className="block text-sm text-[var(--tg-theme-hint-color)] font-medium mb-4 uppercase tracking-wide"
+              >
                 Комментарий
               </label>
               <div className="relative">
                 <textarea
+                  id="transaction-note"
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Добавьте описание (необязательно)"
