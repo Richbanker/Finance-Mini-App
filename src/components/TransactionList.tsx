@@ -267,6 +267,7 @@ export const TransactionList: React.FC = () => {
                         <div className="mt-4 flex justify-end">
                           <motion.button
                             onClick={() => handleDelete(transaction.id)}
+                            aria-label={`Удалить: ${category.name}, ${isIncome ? '+' : '-'}${formatCurrency(transaction.amount, currency)}, ${formatDate(date)}, ${formatTime(transaction.createdAt)}`}
                             className="flex items-center space-x-2 px-4 py-2 text-sm text-danger-400 
                                      bg-danger-400/10 hover:bg-danger-400/20 rounded-xl border border-danger-400/20
                                      transition-all duration-200 min-h-touch"
