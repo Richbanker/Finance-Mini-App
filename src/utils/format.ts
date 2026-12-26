@@ -26,6 +26,7 @@ export function formatDate(date: string | Date): string {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
+    ...(typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) ? { timeZone: 'UTC' } : {}),
   })
 }
 
@@ -34,6 +35,7 @@ export function formatDateShort(date: string | Date): string {
   return d.toLocaleDateString('ru-RU', {
     day: 'numeric',
     month: 'short',
+    ...(typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) ? { timeZone: 'UTC' } : {}),
   })
 }
 
