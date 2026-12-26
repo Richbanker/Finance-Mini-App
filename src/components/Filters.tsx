@@ -123,6 +123,8 @@ export const Filters: React.FC = () => {
           </label>
           <div className="flex flex-wrap gap-3">
             <motion.button
+              type="button"
+              aria-pressed={!activeFilters.type}
               onClick={() => handleTypeChange('')}
               className={`flex items-center gap-2 px-4 py-3 rounded-2xl transition-all duration-300 min-h-touch ${
                 !activeFilters.type
@@ -138,6 +140,8 @@ export const Filters: React.FC = () => {
             </motion.button>
 
             <motion.button
+              type="button"
+              aria-pressed={activeFilters.type === 'income'}
               onClick={() => handleTypeChange('income')}
               className={`flex items-center gap-2 px-4 py-3 rounded-2xl transition-all duration-300 min-h-touch ${
                 activeFilters.type === 'income'
@@ -153,6 +157,8 @@ export const Filters: React.FC = () => {
             </motion.button>
 
             <motion.button
+              type="button"
+              aria-pressed={activeFilters.type === 'expense'}
               onClick={() => handleTypeChange('expense')}
               className={`flex items-center gap-2 px-4 py-3 rounded-2xl transition-all duration-300 min-h-touch ${
                 activeFilters.type === 'expense'
@@ -176,6 +182,8 @@ export const Filters: React.FC = () => {
           </label>
           <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-2">
             <motion.button
+              type="button"
+              aria-pressed={!activeFilters.categoryId}
               onClick={() => handleCategoryChange('')}
               className={`flex flex-col items-center justify-center gap-1 p-2 rounded-xl transition-all duration-300 min-h-[60px] ${
                 !activeFilters.categoryId
@@ -196,6 +204,8 @@ export const Filters: React.FC = () => {
               .map((category) => (
                 <motion.button
                   key={category.id}
+                  type="button"
+                  aria-pressed={activeFilters.categoryId === category.id}
                   onClick={() => handleCategoryChange(category.id)}
                   className={`flex flex-col items-center justify-center gap-1 p-2 rounded-xl transition-all duration-300 min-h-[60px] ${
                     activeFilters.categoryId === category.id
@@ -229,6 +239,7 @@ export const Filters: React.FC = () => {
             <div className="relative">
               <input
                 type="date"
+                aria-label="Начало периода"
                 value={dateFrom}
                 onChange={(e) => {
                   telegramAPI.selectionChanged()
@@ -246,6 +257,7 @@ export const Filters: React.FC = () => {
             <div className="relative">
               <input
                 type="date"
+                aria-label="Конец периода"
                 value={dateTo}
                 onChange={(e) => {
                   telegramAPI.selectionChanged()
